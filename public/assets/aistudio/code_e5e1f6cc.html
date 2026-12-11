@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Mobile — Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'studio-cobalt': '#2E409A',
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F2EB',
+        'on-success-container': '#13472F',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#2E409A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE2FF',
+        'light-on-primary-container': '#122066',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E2DD',
+        'light-on-secondary-container': '#27272A',
+        'light-background': '#F4F2ED',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#ECE9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2ED',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DCD9D2',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#DFDDD6',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'dark-primary': '#6384FF',
+        'dark-on-primary': '#081240',
+        'dark-primary-container': '#3B5BDB',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A1A1AA',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#E4E4E7',
+        'dark-background': '#121214',
+        'dark-on-background': '#F4F2ED',
+        'dark-surface': '#18181B',
+        'dark-surface-dim': '#121214',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#1E1E22',
+        'dark-surface-container': '#242429',
+        'dark-surface-container-high': '#2C2C32',
+        'dark-surface-container-highest': '#36363D',
+        'dark-on-surface': '#F4F2ED',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#82828E',
+        'dark-outline-variant': '#62626E',
+        'dark-inverse-surface': '#FAF9F6',
+        'dark-inverse-on-surface': '#18181B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Lato:wght@400;700&amp;family=STIX+Two+Text:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header Bar -->
+    <header class="h-14 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="menu-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">Home</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide-Over Sidebar Drawer (Hidden by default) -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 flex">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-light-on-surface/30 dark:bg-dark-surface-container-lowest/75"></div>
+      <aside class="relative z-10 w-64 min-h-[884px] border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Editorial Studio</span>
+          <button id="menu-close" type="button" aria-label="Close navigation menu" class="w-8 h-8 inline-flex items-center justify-center rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+            <span>Studio</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span>Review Queue</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>Connections</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span>Service Overview</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Top Actions + Underlined Tabs -->
+    <div class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md pt-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-10 inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Refresh Feed</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-10 inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-md">
+          <span data-design-text-token="label-md">+ New in Studio</span>
+        </button>
+      </div>
+
+      <div role="tablist" aria-label="Brief views" class="flex items-center gap-gutter-lg overflow-x-auto pt-gutter-xs">
+        <button role="tab" aria-selected="true" class="pb-gutter-sm border-b-2 border-light-primary dark:border-dark-primary flex items-baseline gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary whitespace-nowrap">
+          <span>For You</span>
+          <span class="font-mono text-mono-sm tabular-nums">4</span>
+        </button>
+        <button role="tab" aria-selected="false" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span>Saved</span>
+          <span class="font-mono text-mono-sm tabular-nums">2</span>
+        </button>
+        <button role="tab" aria-selected="false" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span>Active Briefs</span>
+          <span class="font-mono text-mono-sm tabular-nums">3</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1-Column Brief Cards -->
+    <main class="flex-1 bg-light-background dark:bg-dark-background px-gutter-md py-gutter-md grid grid-cols-1 gap-gutter-md">
+      <!-- Featured / Analyze Card -->
+      <article class="rounded-md overflow-hidden bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+        <div class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP0BtRRjCRmGRAdyIjyO92sDWzG-2Gu6nu7mWxV-NVVot3wJvdV5iTvVATLWdWKJ-6vvFvSg2xvrpp8PChSNJqeCRZGzm7XbkfAy2sTqlol8KnTyTUqKmDlgvcq5YgJl7dsBluG4K1F8-xLtLkCBEBsWSIpOYPwQINyHgF69fzCF7KfS-wPwjqHUhABt8dkKmIphjK5XZAjeK2YiET2MVdSVbmfyjEzo2WPFNaQj5oXC1ZGYl1Ps3BZ9OO" alt="Linear workspace setup interface teardown" class="w-full aspect-video object-cover block">
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">linear.app · 2h ago</span>
+            <button type="button" aria-label="Save brief" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            </button>
+          </header>
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Cutting Three Setup Modals Lifted Activation 31%</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-3" data-design-text-token="body-md">Defaulting workspace permissions and moving configuration inside the first live project removed 420 support tickets a month—a sharp product teardown ready for X, Threads, and LinkedIn.</p>
+          <div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-10 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-md">
+              <span data-design-text-token="label-md">Analyze &amp; Draft</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Brief Card 2 -->
+      <article class="rounded-md overflow-hidden bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+        <div class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJhflOOV9UvTCnMoL_HiTTEisn4sRnvUfuXaB6c1yS0MG_m8prJCB0bEOJVpCjSPLyt2NDoYZEBBaBqukV-stQS04sORWvPjydLu2amtnM0gZ5_1U-XfkvFl_BM56gCQy9ksNpVP8rbflFOme7e1RpJ-3I5pm80iW4JXsGB9LxqEodQLTEvduU_53uC6-z8nTDFR7ghczlhj7MhpaX7UGE6lJnsrU2MGDr7svZS7mNQ9h9ACgqkiTxRrIwPTkJ" alt="SaaS pricing comparison sheets on warm stone paper" class="w-full aspect-video object-cover block">
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">youtube.com · 5h ago</span>
+            <button type="button" aria-label="Save brief" class="text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </header>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="headline-md">Why B2B Pricing Tables Fail Above the Fold</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2" data-design-text-token="body-md">Teardown of 18 SaaS checkout flows showing why naming the exact buyer per tier outperforms feature-matrix comparisons.</p>
+        </div>
+        <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="#" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Analyze →</a>
+        </footer>
+      </article>
+
+      <!-- Brief Card 3 -->
+      <article class="rounded-md overflow-hidden bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+        <div class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbR3jXkaKKiDqUNGswPfeGN2IPCo2kkoXh53upDk3mZkKAc-LmB_4LBKLJkkFFHctGtYTxiDUbwwpnjuFJb0J86Pzsuq7rQFBtfUDQJovgqjLQuvnlfaa2aoMgCY0umCOxosJQEs9pT7CK-V7WoUyqZOa9n8_YetErixqNSidCc8nuQ91hSxQ_CGzA26ElbNmnoj9jhoGvQTHFnq_n0lJPdjwVUWp7sGeHowAizeg3-oVwlSMeTZYZ" alt="Minimalist notebook and laptop on a warm travertine desk" class="w-full aspect-video object-cover block">
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">techcrunch.com · 4h ago</span>
+            <button type="button" aria-label="Save brief" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            </button>
+          </header>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="headline-md">Annual Billing Nudges Without Dark Patterns</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2" data-design-text-token="body-md">Plain-English renewal reminders and transparent seat prorating increased annual plan upgrades by 14% with lower churn.</p>
+        </div>
+        <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="#" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Analyze →</a>
+        </footer>
+      </article>
+
+      <!-- Brief Card 4 -->
+      <article class="rounded-md overflow-hidden bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+        <div class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZxtyfbAR0UKoZQW4cSa3UbbRqA9d2n9Lj25FTIMPbius4ivPxzGB6tjWHjM1WU3PnKoy3s3DgkFW69R5lKnEWMaU3hbGOKQoE7tQCbpJg2ZkjSUBQrLD3iHVYP6g27W8Hx6QJOVohSW-0CKyLJ1iPRia8KaZqTubJ6ZJOMfHj-agja2AKllS5ydpJj6D-s-5WJ8fFdOba_OqIcRiidVP0cVsDh5SfN-uCYEA4eRgpStj6wPJGYwUd2MdmMw" alt="Stacked linen-bound editorial journals on limestone" class="w-full aspect-video object-cover block">
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">anthropic.com · 1d ago</span>
+            <button type="button" aria-label="Save brief" class="text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </header>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="headline-md">Evaluating Voice Consistency Across Long Threads</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2" data-design-text-token="body-md">How two-turn calibration examples hold cadence tighter than 20-rule system prompts when adapting technical changelogs.</p>
+        </div>
+        <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="#" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Analyze →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    const drawer = document.getElementById('mobile-drawer');
+    const openBtn = document.getElementById('menu-open');
+    const closeBtn = document.getElementById('menu-close');
+    const backdrop = document.getElementById('drawer-backdrop');
+    if (openBtn && drawer) openBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+    if (closeBtn && drawer) closeBtn.addEventListener('click', () => drawer.classList.add('hidden'));
+    if (backdrop && drawer) backdrop.addEventListener('click', () => drawer.classList.add('hidden'));
+  </script>
+
+
+</body></html>

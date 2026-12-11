@@ -1,0 +1,293 @@
+﻿Editorial Studio SaaS System Reference
+Production System Specification, Token Architecture, and 24-Screen Interaction Map.
+1. Override & Single Source of Truth Note
+This document serves as the canonical technical and design specification extracted from the Stitch export (stitch_editorial_studio_saas_system.zip). It overrides any conflicting legacy labels, prototype mock data, or outdated schema definitions found within raw exported files.
+
+
+* Primary System Authority: The master Editorial Studio system prompt, architectural boundaries, and safety policies supersede all inline boilerplate code, raw SVG attributes, or placeholder text.
+* Palette Strictness: Primary action accents are strictly constrained to Studio Cobalt (#2E409A in Light Mode; #3B5BDB and #6384FF in Dark Mode). Violet, purple, magenta, and saturated red/orange hues are strictly disallowed across all functional and decorative surfaces.
+* Zero Internal Identifiers: No raw database primary keys, internal model hashes, internal trace UUIDs, or engine IDs shall be surfaced to end users. All identifiers must be converted to human-readable semantic titles or localized display references.
+* Two-State Analysis Timeline: The inline Thinking & Analysis module supports exactly two canonical display states:
+   * Collapsed State: Displays total duration (e.g., "Thought for 4.2s"), active reasoning status, and an explicit expansion affordance.
+   * Expanded State: Displays sequential execution stages (Source Ingestion, Synthesis, Editorial Constraint Verification), verified citation badges, and strict raw token suppression.
+* Paywall Detection & Graceful Fallback: When reading source inputs, automatic content scrapers must flag strict soft/hard paywalls immediately (HTTP 401, 403, content gating markers). The UI must automatically prompt the user with a manual paste/fallback input panel rather than silently truncating or hallucinating content.
+* Indian IT Rules & Key Safeguards: Fully compliant with Indian Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules. The client surface must never expose raw Google AI Studio API credentials, intermediate inference keys, or database secrets. All platform requests are executed via secure server-side proxies featuring localized audit logs and automated PII redaction.
+2. Design System Specification
+2.1 Color Token Foundations
+Token Name
+	Light Theme (Warm Stone Editorial)
+	Dark Theme (Obsidian)
+	Role / Usage Context
+	surface-canvas
+	#FBF9F5 (Warm Cream / Stone)
+	#0F1115 (Obsidian Base)
+	Application root background
+	surface-card
+	#FFFFFF (Pure Stone White)
+	#161920 (Obsidian Card)
+	Cards, panels, modal viewports
+	surface-raised
+	#F3EFEA (Border Stone)
+	#1E222B (Obsidian Raised)
+	Dropdowns, hover states, popovers
+	surface-inset
+	#EFECE6 (Muted Well)
+	#0A0C0E (Deep Inset)
+	Input text wells, code enclosures
+	accent-primary
+	#2E409A (Studio Cobalt)
+	#3B5BDB (Vibrant Cobalt)
+	Primary actions, key indicators
+	accent-primary-hover
+	#23327B (Deep Navy)
+	#6384FF (Luminous Cobalt)
+	Interactive hover and active focus
+	accent-subtle
+	#EBF0FF (Cobalt Tint)
+	#1E2540 (Cobalt Shadow)
+	Active row highlights, active chips
+	text-primary
+	#1A1A1E (Warm Charcoal)
+	#F1F3F7 (Crisp Silver)
+	Page titles, primary headings, text
+	text-secondary
+	#5C5E66 (Slate Neutral)
+	#9CA3AF (Muted Neutral)
+	Secondary meta, labels, descriptors
+	text-tertiary
+	#8C8E96 (Subtle Hint)
+	#64748B (Faint Slate)
+	Placeholders, inactive timestamps
+	border-subtle
+	#E8E4DC (Parchment Border)
+	#232733 (Obsidian Stroke)
+	Dividers, structural card borders
+	border-strong
+	#D0C8B8 (Etched Stone)
+	#374151 (Medium Stroke)
+	Interactive borders, focus states
+	status-success
+	#15803D (Forest Green)
+	#22C55E (Emerald Green)
+	Sync confirmation, verified passes
+	status-warning
+	#B45309 (Amber Ochre)
+	#F59E0B (Vibrant Amber)
+	Missing citations, paywall alerts
+	status-error
+	#B91C1C (Oxblood Crimson)
+	#EF4444 (Vivid Crimson)
+	Engine disconnects, publish errors
+	2.2 Typography Scale
+* Display Serif Font Family: Newsreader, Playfair Display, or Georgia (Fallbacks: Editorial Serif, serif). Designed for mastheads, document titles, and publication headlines.
+* Body & Technical Sans Font Family: Inter, -apple-system, BlinkMacSystemFont, sans-serif. Used for user interfaces, analytical timelines, parameters, and form controls.
+* Monospace Engine Font Family: JetBrains Mono, Fira Code, monospace. Used for token readouts, prompt templates, and connection payloads.
+
+
+Style Tier
+	Font Family
+	Size
+	Weight
+	Line Spacing
+	Tracking
+	Masthead / Hero
+	Editorial Serif
+	28pt
+	Bold (700)
+	1.15
+	-0.02em
+	Viewport Title (H1)
+	Editorial Serif
+	20pt
+	SemiBold (600)
+	1.20
+	-0.01em
+	Section Header (H2)
+	Editorial Serif
+	15pt
+	SemiBold (600)
+	1.25
+	-0.005em
+	Component Header (H3)
+	Sans UI
+	12pt
+	Medium (500)
+	1.30
+	0.00em
+	Body Normal
+	Sans UI
+	10pt
+	Regular (400)
+	1.45
+	+0.01em
+	Caption / Secondary
+	Sans UI
+	9pt
+	Regular (400)
+	1.35
+	+0.015em
+	Micro / Token Meta
+	Monospace
+	8.5pt
+	Medium (500)
+	1.20
+	+0.02em
+	2.3 Grid, Layout, and Spacing Tokens
+* Baseline Spacing Multiplier: 4px geometric scaling base (--space-1: 4px, --space-2: 8px, --space-3: 12px, --space-4: 16px, --space-6: 24px, --space-8: 32px, --space-12: 48px).
+* Desktop Grid: 12-column adaptive layout, 24px gutters, maximum container max-width: 1440px with fluid horizontal margin padding.
+* Desktop Split-Pane Workspaces:
+   * Left Rail Navigation: Fixed 64px collapsed icon-strip or 240px expanded navigation dock.
+   * Studio Dual-Column Mode: 50% left synthesis workbench / 50% right multi-channel preview viewport.
+   * Studio 3-Platform Mode: 33.3% LinkedIn Enterprise / 33.3% X Threading / 33.3% Ghost Publication deck.
+* Mobile Viewport Adaptation: 390px base viewport width, 100% fluid card panels, persistent bottom navigation bar (64px safe-area anchored), stacked modal drawers with drag-handle dismissals.
+2.4 Elevation and Corner Radii
+* radius-sm: 4px (Buttons, badges, inline pill indicators).
+* radius-md: 8px (Form inputs, popovers, prompt chip selectors).
+* radius-lg: 12px (Workspace cards, feed items, split-modal drawers).
+* radius-xl: 16px (Application shell panels, modal window wrappers).
+* elevation-1 (Subtle Card): 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02)
+* elevation-2 (Interactive Hover): 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.03)
+* elevation-3 (Floating Drawers/Modals): 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)
+2.5 Motion and Voice Standards
+* Motion Transitions: 150ms cubic-bezier(0.4, 0, 0.2, 1) for button states and row hovers; 250ms cubic-bezier(0, 0, 0.2, 1) for expanding panels and slide-in drawers. No bouncy physics or disorienting morphs.
+* Voice and Tone: Clear, concise, authoritative, and editorial. Zero casual bot banter (e.g., no "Hey there, creator!"). Direct declarative statements prioritize content velocity, contextual integrity, and factual references.
+3. Complete Screen-by-Screen Structure & Copy Map
+The system specification encompasses 24 structural viewports across Desktop (1440px standard) and Mobile (390px responsive) viewports.
+3.1 Screens 1 & 2: Landing / Service Overview
+Desktop Implementation (Screen 1)
+* Top Navigation Dock: Editorial Studio Monogram (ES), Features, Voice Engine, Multi-Channel Channels, Architecture, Security, Sign In Button (Ghost, border #E8E4DC), Launch Workspace Button (Primary Studio Cobalt #2E409A).
+* Hero Billboard:
+   * Kicker: Enterprise Publishing System
+   * Headline: From verified source intelligence to synchronized multi-platform editorial output.
+   * Subtitle: Ingest research, calibrate institutional voice, synthesize across LinkedIn, X Threads, and Ghost CMS, and publish via authenticated API pipelines.
+   * Action Group: Input email field (name@organization.com), Start Free Trial CTA, Schedule Briefing secondary link.
+* Feature Verification Grid:
+   * Card 1: Semantic Voice Calibration (Few-shot linguistic anchoring, tone bounds, syntax tuning).
+   * Card 2: Real-Time Multi-Platform Compilation (Dynamic layout synthesis tailored per social schema).
+   * Card 3: Verified Grounding & Paywall Guard (Zero hallucinations, strict fallback extraction).
+* Security Compliance Strip: Indian IT Rules 2021 Compliant, End-to-End Server Encrypted, ISO/IEC 27001 Pipeline Architecture, Zero-Retention Inference Defaults.
+Mobile Implementation (Screen 2)
+* Navigation Header: Responsive sticky header, ES brand mark, compact hamburger trigger revealing an obsidian drawer.
+* Hero Stack: Single-column layout. Reduced display font, full-width Launch Studio button, one-tap Google Workspace authorization button.
+* Vertical Swiper Cards: Stacked feature cards with touch-friendly spacing and clear typography.
+3.2 Screens 3 & 4: Sign In / Create Workspace
+Desktop Implementation (Screen 3)
+* Split Viewport:
+   * Left Architectural Column (45%): Warm Stone Editorial background, oversized serif quote: "Style is not an ornament; it is the structure of thought itself." Institutional meta: Daily briefings generated (48,219), Publishing uptime (99.98%).
+   * Right Authentication Canvas (55%): Clean white panel, top right toggle (Sign In / Register).
+* Authentication Controls:
+   * Title: Access Editorial Studio
+   * Social Authentication: Continue with Google Workspace, Continue with Enterprise SSO (SAML/Okta).
+   * Divider: Or enter institutional credentials
+   * Fields: Work Email Address (Placeholder: editor@publication.com), Password (Masked, with show toggle).
+   * Action: Sign In to Workspace (Full-width, Cobalt #2E409A).
+   * Footer Legal: Protected by enterprise server proxy. Keys are never exposed to browser context.
+Mobile Implementation (Screen 4)
+* Single vertical column, centered brand mark, thumb-accessible social buttons, email inputs with native virtual keyboard layouts (type="email").
+* Bottom sheet switcher for single-tap switching between sign-in and account registration.
+3.3 Screens 5 & 6: Home / Brief Feed
+Desktop Implementation (Screen 5)
+* Persistent Left Navigation Dock (64px): Feed, Studio, Review Queue, Channels, Voice Models, System Settings.
+* Main Header Action Strip:
+   * Title: Editorial Intelligence Feed
+   * Search Bar: Filter by topic, source domain, or timestamp.
+   * Filter Chips: All Items, Institutional Research, Tier-1 Tech News, Policy/Regulatory, Earnings Reports.
+   * Primary CTA: + New Editorial Brief (Cobalt primary button).
+* Feed Table / Split List:
+   * Row Item Anatomy: Source Favicon, Publication Name, Ingestion Timestamp, Headline, Extracted Summary Snippet, Semantic Relevance Score (e.g., 94% Match), Target Channels (LinkedIn, X, Ghost pills), Status Badge (Ingested, Analyzing, Draft Ready).
+   * Quick Actions: Hover shows Synthesize in Studio, Assign to Editor, Dismiss.
+Mobile Implementation (Screen 6)
+* Full-width scroll feed with 16px lateral padding.
+* Cards replace table rows: Headline (Serif H3), publisher metadata pill, inline relevance score, swipe-left gesture to synthesize, swipe-right to archive.
+* Bottom navigation bar anchored with primary floating + synthesis button.
+3.4 Screens 7 & 8: Voice Calibration Split Modal
+Desktop Implementation (Screen 7)
+* Modal Container (1100px x 720px Elevated Card):
+   * Header: Calibrate Linguistic Profile — Voice Model: Enterprise Tech Analyst
+   * Controls: Active Preset Dropdown, Reset to Defaults, Save & Anchor Profile.
+* Left Configuration Column (50%):
+   * Linguistic Levers (Sliders 0-100%): Formality (90%), Analytical Density (85%), Metaphorical Depth (20%), Rhetorical Urgency (40%), Sentence Variance (75%).
+   * Restricted Vocabulary Token Field: Comma-separated tag input (e.g., "game-changer", "supercharge", "delve", "testament").
+   * Few-Shot Reference Ingestion: Drag-and-drop container for past approved articles (.md, .txt, .docx) or manual paste.
+* Right Dynamic Comparison Column (50%):
+   * Header: Real-Time Calibration Output Preview
+   * Benchmark Toggle: Neutral Baseline vs. Calibrated Model.
+   * Interactive Preview Box: Renders a sample paragraph with inline structural flags highlighting syntactic adjustments.
+Mobile Implementation (Screen 8)
+* Full-screen stepped flow (Step 1: Sliders; Step 2: Vocabulary bans; Step 3: Test generation).
+* Sticky footer with Update Voice button.
+3.5 Screens 9 & 10: Solo Studio + Platform Read-Mode
+Desktop Implementation (Screen 9)
+* Workspace Top Bar: Brief selector dropdown, active voice badge, word counter, draft save timestamp, Send to Queue button.
+* Left Composition Workbench (50%):
+   * Title Input: Dynamic serif heading.
+   * Markdown Editor Surface: Clean typographic canvas supporting footnotes, inline references, and quote callouts.
+   * Source Grounding Drawer: Docked panel displaying source text alongside the draft with cross-highlighting on citations.
+* Right Live Platform Read-Mode Viewport (50%):
+   * Platform Switcher Tabs: LinkedIn Article, X Thread Deck, Ghost Markdown Engine.
+   * LinkedIn Mode UI Mockup: Displays exact profile header, timestamp, rendered typography, fold line ("...see more"), and responsive card preview.
+Mobile Implementation (Screen 10)
+* Segmented top control: Compose vs Preview.
+* Compose screen provides a streamlined mobile keyboard accessory bar with markdown styling triggers.
+* Preview tab provides a 1:1 mobile feed rendering simulating the LinkedIn or X app environment.
+3.6 Screens 11 & 12: 3-Platform Studio Synthesis
+Desktop Implementation (Screen 11)
+* Three-Column Simultaneous Deck View (33.3% / 33.3% / 33.3%):
+   * Column 1: LinkedIn Professional
+      * Profile banner, post character counter (Current / 3,000 max), paragraph break warnings, hashtag optimization box, media attachment tray.
+   * Column 2: X Sequential Thread
+      * Segmented thread bubbles (1/N, 2/N, 3/N), character counter per node (280 max), + Add Tweet divider, thread visual connector line.
+   * Column 3: Ghost CMS Longform
+      * Article slug, excerpt field, feature image uploader, estimated reading time, canonical URL verification tag.
+   * Global Synchronized Action Bar: Regenerate All, Apply Voice Shift across All, Push All to Review Queue.
+Mobile Implementation (Screen 12)
+* Horizontal swipeable carousel where each card is a platform canvas with an indicator dot strip (LinkedIn, X, Ghost).
+* Floating bottom action bar: Sync Edits and Approve Platform.
+3.7 Screens 13 to 17: Chat & Reasoning States (Desktop)
+State 1: Idle / Default (Screen 13)
+* Prompt Canvas: Centered prompt bar, action suggestion pills (Synthesize from URL, Draft Thread from Brief, Audit for Buzzwords).
+* Attachment Trays: URL ingest link input with paywall detection icon, file drag drop zone.
+State 2: Thinking (Collapsed) (Screen 14)
+* Inline Reasoning Pill: Studio Cobalt outline with animated pulse indicator.
+* Copy: "Thought for 4.2 seconds • Ingested 3 source documents"
+* Affordance: View Analysis Steps ▼ chevron link. No raw inference tokens displayed.
+State 3: Thinking (Expanded) (Screen 15)
+* Expanded Timeline Card:
+   * Stage 1: Source Verification — Verified 2 URLs (TechCrunch, SEC 10-K). Paywall check status: Pass (No Paywall Encountered).
+   * Stage 2: Voice Constraint Evaluation — Checked against Enterprise Tech Analyst rules. 0 banned phrases found.
+   * Stage 3: Cross-Platform Adaptation — Allocated character budgets: LinkedIn (1,420 chars), X (4 tweets), Ghost (850 words).
+   * Affordance: Collapse Analysis ▲.
+State 4: Streaming (Screen 16)
+* Active generation showing real-time token rendering with a custom Studio Cobalt cursor (#2E409A).
+* Ghosted action buttons: Stop Generating (accessible, red outlined), background editing controls temporarily locked.
+State 5: Completed (Screen 17)
+* Final generation complete.
+* Action Bar attached to output: Copy Raw Markdown, Push to Studio Columns, Fork into Variations, Flag Source Discrepancy.
+* Citations Badge Strip: Interactive references linked to source grounding paragraphs.
+3.8 Screens 18 to 20: Chat States (Mobile)
+* Mobile Thinking State (Screen 18): Bottom sheet modal showing progress bar with current stage ("Extracting facts without paywall violations...").
+* Mobile Streaming State (Screen 19): Auto-scrolling viewport, quick thumb-tap Stop button anchored at the bottom right.
+* Mobile Completed State (Screen 20): Full card output with bottom sheet containing platform routing toggles.
+3.9 Screens 21 & 22: Review & Publish Queue
+Desktop Implementation (Screen 21)
+* Queue Management Table:
+   * Columns: Selection Box, Content Title, Platforms, Assigned Editor, Scheduled Date/Time, Verification Status, Action.
+   * Badges: Scheduled, Ready for Review, Sync Failed (with retry prompt), Published.
+   * Batch Control Header: Approve Selected (N), Reschedule, Delete.
+   * Side Drawer (On Row Selection): Side-by-side final diff check and credential routing verification.
+Mobile Implementation (Screen 22)
+* Vertical card list sorted by scheduled execution time.
+* Quick-action buttons on card: Approve, Edit, Reschedule.
+3.10 Screens 23 & 24: Connections / Publishing Bridge & System Status
+Desktop Implementation (Screen 23)
+* Connected Platforms Grid:
+   * LinkedIn Enterprise API: Status indicator (Green dot, "Authenticated via OAuth 2.0"), Expiry: 48 days, Re-authenticate action.
+   * X (Twitter) Developer V2: Status indicator ("Write Permission Active"), Rate Limit Tracker: 84/100 requests.
+   * Ghost CMS Webhook Bridge: Admin API URL, Content Key (Masked: ••••••••••••••••), Webhook verification pass.
+* System Status & Compliance Console:
+   * Inference Engine: Gemini API via Enterprise Private Proxy.
+   * Compliance: Indian IT Rules Intermediary safe-harbor checklist passed.
+   * Audit Logging: Immutable audit log active (Encrypted server logs, zero client credential exposure).
+Mobile Implementation (Screen 24)
+* Stacked integration tiles with quick reconnect triggers.
+* System health metrics summarized in an accessible status dashboard with active incident reports.

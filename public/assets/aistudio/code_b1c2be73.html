@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Calibration — Mobile — Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'studio-cobalt': '#2E409A',
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F2EB',
+        'on-success-container': '#13472F',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#2E409A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE2FF',
+        'light-on-primary-container': '#122066',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E2DD',
+        'light-on-secondary-container': '#27272A',
+        'light-background': '#F4F2ED',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#ECE9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2ED',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DCD9D2',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#DFDDD6',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'dark-primary': '#6384FF',
+        'dark-on-primary': '#081240',
+        'dark-primary-container': '#3B5BDB',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A1A1AA',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#E4E4E7',
+        'dark-background': '#121214',
+        'dark-on-background': '#F4F2ED',
+        'dark-surface': '#18181B',
+        'dark-surface-dim': '#121214',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#1E1E22',
+        'dark-surface-container': '#242429',
+        'dark-surface-container-high': '#2C2C32',
+        'dark-surface-container-highest': '#36363D',
+        'dark-on-surface': '#F4F2ED',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#82828E',
+        'dark-outline-variant': '#62626E',
+        'dark-inverse-surface': '#FAF9F6',
+        'dark-inverse-on-surface': '#18181B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Lato:wght@400;700&amp;family=STIX+Two+Text:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Full-Screen Sheet Header -->
+    <header class="px-gutter-md h-14 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+      <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Voice Calibration</h1>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+        <button type="button" aria-label="Close calibration" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top 2-Tab Switcher ("Chat" | "Live Sample") -->
+    <div role="tablist" aria-label="Voice calibration views" class="grid grid-cols-2 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md">
+      <button role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat" tabindex="0" class="py-gutter-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary text-center">
+        <span data-design-text-token="label-lg">Chat</span>
+      </button>
+      <button role="tab" id="tab-sample" aria-selected="false" aria-controls="panel-sample" tabindex="-1" class="py-gutter-sm border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+        <span data-design-text-token="label-lg">Live Sample</span>
+      </button>
+    </div>
+
+    <!-- Chat Panel -->
+    <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" class="flex-1 flex flex-col justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs items-start">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Studio</span>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm max-w-[90%]">
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              What do you write about and who reads it?
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs items-end">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">You</span>
+          <div class="rounded-md bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container px-gutter-md py-gutter-sm max-w-[90%]">
+            <p class="font-body text-body-md" data-design-text-token="body-md">
+              Practical product teardowns for founders and operators—direct, zero fluff.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Composer -->
+      <div class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+        <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-sm">
+          <textarea rows="2" aria-label="Reply to calibration" placeholder="Refine tone, cadence, or add an example..." class="w-full border-0 bg-transparent p-1 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0 resize-none"></textarea>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[40px] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">attach_file</span>
+              <span data-design-text-token="label-md">Paste or upload past posts</span>
+            </button>
+            <button type="button" aria-label="Send reply" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Sample Panel (Hidden by default on mobile) -->
+    <div id="panel-sample" role="tabpanel" aria-labelledby="tab-sample" class="hidden flex-1 flex-col justify-between p-gutter-md gap-gutter-lg bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="flex flex-col gap-gutter-md">
+        <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Most pricing pages fail before the comparison table.</p>
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">We audited 18 B2B SaaS checkouts this month. Every high-converting page answered two questions above the fold: who each tier is built for, and what happens when a team outgrows it.</p>
+        </article>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Style Summary</h2>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <li>· Opens with a sharp, falsifiable observation.</li>
+            <li>· Pairs concrete operator numbers with plain verbs.</li>
+            <li>· Closes with an actionable takeaway—no filler.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button type="button" class="w-full min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Approve &amp; Lock Voice</button>
+        <button type="button" class="w-full min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Request Tweak</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+    const tabChat = document.getElementById('tab-chat');
+    const tabSample = document.getElementById('tab-sample');
+    const panelChat = document.getElementById('panel-chat');
+    const panelSample = document.getElementById('panel-sample');
+    if (tabChat && tabSample) {
+      tabChat.addEventListener('click', () => {
+        tabChat.setAttribute('aria-selected', 'true');
+        tabSample.setAttribute('aria-selected', 'false');
+        tabChat.classList.add('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+        tabChat.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        tabSample.classList.remove('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+        tabSample.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        panelChat.classList.remove('hidden');
+        panelSample.classList.add('hidden');
+        panelSample.classList.remove('flex');
+      });
+      tabSample.addEventListener('click', () => {
+        tabSample.setAttribute('aria-selected', 'true');
+        tabChat.setAttribute('aria-selected', 'false');
+        tabSample.classList.add('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+        tabSample.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        tabChat.classList.remove('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+        tabChat.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        panelSample.classList.remove('hidden');
+        panelSample.classList.add('flex');
+        panelChat.classList.add('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>

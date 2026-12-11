@@ -1,0 +1,564 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // IPv4 Supavisor Transaction Pooler (:6543?pgbouncer=true) using app_runtime (NOBYPASSRLS)
+  url       = env("DATABASE_URL")
+  // IPv4 Supavisor Session Pooler (:5432) for Prisma migrations (never IPv6-only db.<ref>.supabase.co)
+  directUrl = env("DIRECT_URL")
+}
+
+enum WorkspaceRole {
+  ADMIN
+  CREATOR
+  REVIEWER
+}
+
+enum SocialPlatform {
+  X
+  THREADS
+  LINKEDIN
+}
+
+enum DraftStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+enum PublishQueueStatus {
+  PENDING
+  PROCESSING
+  DISPATCHED
+  FAILED
+  CANCELED
+}
+
+enum WorkspaceMode {
+  SOLO
+  AGENCY_CLIENT
+}
+
+enum SoloSourceKind {
+  FAVORITE_LINK
+  SUGGESTED_CARD
+  MANUAL_PASTE
+  MEDIA
+}
+
+enum SourceExtractStatus {
+  READY
+  BLOCKED_FALLBACK
+  NEEDS_PASTE
+}
+
+enum VoiceSentiment {
+  KEEP
+  AVOID
+  SAMPLE
+}
+
+enum BriefStatus {
+  DRAFT
+  APPROVED
+}
+
+enum SoloDraftStage {
+  DRAFT
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+}
+
+enum MediaType {
+  IMAGE
+  AUDIO
+  VIDEO
+}
+
+enum MediaVariantStatus {
+  PENDING
+  READY
+  FAILED
+}
+
+model Organization {
+  id        String      @id @default(cuid()) @map("id")
+  name      String      @map("name")
+  slug      String      @unique @map("slug")
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+  workspaces Workspace[]
+
+  @@map("organizations")
+}
+
+model Workspace {
+  id             String                @id @default(cuid()) @map("id")
+  organizationId String                @map("organization_id")
+  ownerUserId    String?               @map("owner_user_id")
+  name           String                @map("name")
+  slug           String                @map("slug")
+  workspaceMode  WorkspaceMode         @default(SOLO) @map("workspace_mode")
+  brandVoice     String?               @map("brand_voice")
+  bannedTerms    String[]              @default([]) @map("banned_terms")
+  createdAt      DateTime              @default(now()) @map("created_at")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+
+  organization   Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  ownerUser      User?                 @relation("WorkspaceOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
+  members        WorkspaceUser[]
+  socialAccounts TenantSocialAccount[]
+  articles       Article[]
+  drafts         SocialDraft[]
+  carousels      Carousel[]
+  publishQueue   PublishQueue[]
+  telemetryLogs  TelemetryLog[]
+  draftComments  DraftComment[]
+  auditLogs      AuditLog[]
+  sources        Source[]
+  sourceExtracts SourceExtract[]
+  voiceProfiles  VoiceProfile[]
+  voiceExamples  VoiceExample[]
+  briefs         Brief[]
+  soloDrafts     Draft[]
+  mediaAssets    MediaAsset[]
+  mediaVariants  MediaVariant[]
+  usageLogs      UsageLog[]
+  chatSessions   ChatSession[]
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+  @@index([ownerUserId])
+  @@map("workspaces")
+}
+
+model User {
+  id              String          @id @default(cuid()) @map("id")
+  email           String          @unique @map("email")
+  displayName     String?         @map("display_name")
+  passwordHash    String?         @map("password_hash")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  ownedWorkspaces Workspace[]     @relation("WorkspaceOwner")
+  memberships     WorkspaceUser[]
+  comments        DraftComment[]
+  auditLogs       AuditLog[]
+  usageLogs       UsageLog[]
+
+  @@map("users")
+}
+
+model WorkspaceUser {
+  id          String        @id @default(cuid()) @map("id")
+  workspaceId String        @map("workspace_id")
+  userId      String        @map("user_id")
+  role        WorkspaceRole @default(CREATOR) @map("role")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@index([workspaceId, role])
+  @@map("workspace_users")
+}
+
+model TenantSocialAccount {
+  id                    String         @id @default(cuid()) @map("id")
+  workspaceId           String         @map("workspace_id")
+  provider              String         @default("buffer") @map("provider")
+  platform              SocialPlatform @map("platform")
+  externalChannelId     String         @map("external_channel_id")
+  displayHandle         String?        @map("display_handle")
+  encryptedAccessToken  String         @map("encrypted_access_token")
+  encryptedRefreshToken String?        @map("encrypted_refresh_token")
+  tokenExpiresAt        DateTime?      @map("token_expires_at")
+  scopes                String[]       @default([]) @map("scopes")
+  isActive              Boolean        @default(true) @map("is_active")
+  createdAt             DateTime       @default(now()) @map("created_at")
+  updatedAt             DateTime       @updatedAt @map("updated_at")
+
+  workspace             Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  publishJobs           PublishQueue[]
+
+  @@unique([workspaceId, provider, externalChannelId])
+  @@index([workspaceId, platform])
+  @@map("tenant_social_accounts")
+}
+
+model Article {
+  id                String        @id @default(cuid()) @map("id")
+  workspaceId       String        @map("workspace_id")
+  sourceHash        String        @map("source_hash")
+  inputType         String        @map("input_type")
+  sourceKind        String        @map("source_kind")
+  canonicalUrl      String        @default("") @map("canonical_url")
+  domain            String        @map("domain")
+  title             String        @map("title")
+  cleanMarkdown     String        @map("clean_markdown")
+  rawCharCount      Int           @map("raw_char_count")
+  cleanCharCount    Int           @map("clean_char_count")
+  urlsStrippedCount Int           @default(0) @map("urls_stripped_count")
+  extractLatencyMs  Int           @default(0) @map("extract_latency_ms")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  workspace         Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  drafts            SocialDraft[]
+
+  @@unique([workspaceId, sourceHash])
+  @@index([workspaceId, createdAt])
+  @@map("articles")
+}
+
+model SocialDraft {
+  id                 String         @id @default(cuid()) @map("id")
+  workspaceId        String         @map("workspace_id")
+  articleId          String?        @map("article_id")
+  platform           SocialPlatform @map("platform")
+  status             DraftStatus    @default(DRAFT) @map("status")
+  postBody           String         @map("post_body")
+  replyLink          String?        @map("reply_link")
+  topicTag           String?        @map("topic_tag")
+  mediaPrompt        String?        @map("media_prompt")
+  modelUsed          String?        @map("model_used")
+  passedQualityGate         Boolean        @default(false) @map("passed_quality_gate")
+  repairAttempted           Boolean        @default(false) @map("repair_attempted")
+  gateViolationsJson        Json?          @map("gate_violations_json")
+  syntheticMediaDisclosure  Boolean        @default(false) @map("synthetic_media_disclosure")
+  disclosureLabel           String?        @map("disclosure_label")
+  scheduledAt               DateTime?      @map("scheduled_at")
+  publishedAt               DateTime?      @map("published_at")
+  createdAt                 DateTime       @default(now()) @map("created_at")
+  updatedAt                 DateTime       @updatedAt @map("updated_at")
+
+  workspace          Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  article            Article?       @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  carousel           Carousel?
+  publishJobs        PublishQueue[]
+  comments           DraftComment[]
+
+  @@index([workspaceId, status, updatedAt])
+  @@index([workspaceId, platform])
+  @@index([workspaceId, articleId])
+  @@map("social_drafts")
+}
+
+model Carousel {
+  id            String      @id @default(cuid()) @map("id")
+  workspaceId   String      @map("workspace_id")
+  draftId       String      @unique @map("draft_id")
+  documentTitle String      @map("document_title")
+  aspectRatio   String      @default("4:5 (1080x1350)") @map("aspect_ratio")
+  themeJson     Json        @map("theme_json")
+  slidesJson    Json        @map("slides_json")
+  slideCount    Int         @default(7) @map("slide_count")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  workspace     Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  draft         SocialDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, draftId])
+  @@index([workspaceId, updatedAt])
+  @@map("carousels")
+}
+
+model PublishQueue {
+  id              String              @id @default(cuid()) @map("id")
+  workspaceId     String              @map("workspace_id")
+  draftId         String              @map("draft_id")
+  socialAccountId String?             @map("social_account_id")
+  platform        SocialPlatform      @map("platform")
+  status          PublishQueueStatus  @default(PENDING) @map("status")
+  idempotencyKey  String              @unique @map("idempotency_key")
+  scheduledAt     DateTime?           @map("scheduled_at")
+  externalPostId  String?             @map("external_post_id")
+  attemptCount    Int                 @default(0) @map("attempt_count")
+  lastError       String?             @map("last_error")
+  dispatchedAt    DateTime?           @map("dispatched_at")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+
+  workspace       Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  draft           SocialDraft         @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  socialAccount   TenantSocialAccount? @relation(fields: [socialAccountId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, status, scheduledAt])
+  @@index([workspaceId, draftId])
+  @@map("publish_queue")
+}
+
+model TelemetryLog {
+  id               String         @id @default(cuid()) @map("id")
+  workspaceId      String         @map("workspace_id")
+  runId            String         @map("run_id")
+  platform         SocialPlatform? @map("platform")
+  model            String?        @map("model")
+  extractLatencyMs Int?           @map("extract_latency_ms")
+  genLatencyMs     Int?           @map("gen_latency_ms")
+  repairAttempted  Boolean        @default(false) @map("repair_attempted")
+  degraded         Boolean        @default(false) @map("degraded")
+  errorCode        String?        @map("error_code")
+  createdAt        DateTime       @default(now()) @map("created_at")
+
+  workspace        Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, runId])
+  @@map("telemetry_logs")
+}
+
+model DraftComment {
+  id          String        @id @default(cuid()) @map("id")
+  workspaceId String        @map("workspace_id")
+  draftId     String        @map("draft_id")
+  authorId    String?       @map("author_id")
+  authorRole  WorkspaceRole @map("author_role")
+  body        String        @map("body")
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  draft       SocialDraft   @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  author      User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, draftId, createdAt])
+  @@map("draft_comments")
+}
+
+model AuditLog {
+  id           String    @id @default(cuid()) @map("id")
+  workspaceId  String    @map("workspace_id")
+  actorUserId  String?   @map("actor_user_id")
+  action       String    @map("action")
+  resourceType String    @map("resource_type")
+  resourceId   String?   @map("resource_id")
+  metadataJson Json?     @map("metadata_json")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  actor        User?     @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, resourceType, resourceId])
+  @@map("audit_logs")
+}
+
+model Source {
+  id          String          @id @default(cuid()) @map("id")
+  workspaceId String          @map("workspace_id")
+  kind        SoloSourceKind  @map("kind")
+  url         String?         @map("url")
+  title       String          @map("title")
+  createdAt   DateTime        @default(now()) @map("created_at")
+
+  workspace   Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  extracts    SourceExtract[]
+  briefs      Brief[]
+  mediaAssets MediaAsset[]
+
+  @@index([workspaceId, createdAt])
+  @@map("sources")
+}
+
+model SourceExtract {
+  id          String              @id @default(cuid()) @map("id")
+  workspaceId String              @map("workspace_id")
+  sourceId    String              @map("source_id")
+  status      SourceExtractStatus @map("status")
+  rawText     String              @map("raw_text")
+  updatedAt   DateTime            @updatedAt @map("updated_at")
+
+  workspace   Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source      Source              @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, sourceId])
+  @@map("source_extracts")
+}
+
+model VoiceProfile {
+  id                     String         @id @default(cuid()) @map("id")
+  workspaceId            String         @map("workspace_id")
+  name                   String         @map("name")
+  slidersJson            Json           @map("sliders_json")
+  bannedTermsJson        Json           @map("banned_terms_json")
+  calibrationAnswersJson Json?          @map("calibration_answers_json")
+  voiceProfileJson       Json?          @map("voice_profile_json")
+  voiceLocked            Boolean        @default(false) @map("voice_locked")
+  voiceConfidence        Int            @default(0) @map("voice_confidence")
+  updatedAt              DateTime       @updatedAt @map("updated_at")
+
+  workspace              Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  examples               VoiceExample[]
+  drafts                 Draft[]
+
+  @@index([workspaceId, updatedAt])
+  @@map("voice_profiles")
+}
+
+model VoiceExample {
+  id             String         @id @default(cuid()) @map("id")
+  workspaceId    String         @map("workspace_id")
+  voiceProfileId String         @map("voice_profile_id")
+  excerpt        String         @map("excerpt")
+  sentiment      VoiceSentiment @map("sentiment")
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  workspace      Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  voiceProfile   VoiceProfile   @relation(fields: [voiceProfileId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, voiceProfileId])
+  @@map("voice_examples")
+}
+
+model Brief {
+  id          String      @id @default(cuid()) @map("id")
+  workspaceId String      @map("workspace_id")
+  sourceId    String      @map("source_id")
+  takeaway    String      @map("takeaway")
+  angle       String      @map("angle")
+  focusNote   String?     @map("focus_note")
+  status      BriefStatus @default(DRAFT) @map("status")
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source      Source      @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  drafts      Draft[]
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, sourceId])
+  @@map("briefs")
+}
+
+model Draft {
+  id             String         @id @default(cuid()) @map("id")
+  workspaceId    String         @map("workspace_id")
+  briefId        String         @map("brief_id")
+  voiceProfileId String?        @map("voice_profile_id")
+  platform       String         @default("linkedin") @map("platform")
+  body           String         @map("body")
+  version        Int            @default(1) @map("version")
+  stage          SoloDraftStage @default(DRAFT) @map("stage")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  workspace      Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  brief          Brief          @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  voiceProfile   VoiceProfile?  @relation(fields: [voiceProfileId], references: [id], onDelete: SetNull)
+  mediaAssets    MediaAsset[]
+
+  @@index([workspaceId, updatedAt])
+  @@index([workspaceId, briefId])
+  @@map("drafts")
+}
+
+model MediaAsset {
+  id          String         @id @default(cuid()) @map("id")
+  workspaceId String         @map("workspace_id")
+  sourceId    String?        @map("source_id")
+  draftId     String?        @map("draft_id")
+  mediaType   MediaType      @map("media_type")
+  storageRef  String         @map("storage_ref")
+  contextNote String?        @map("context_note")
+  createdAt   DateTime       @default(now()) @map("created_at")
+
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source      Source?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  draft       Draft?         @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  variants    MediaVariant[]
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, draftId])
+  @@map("media_assets")
+}
+
+model MediaVariant {
+  id           String             @id @default(cuid()) @map("id")
+  workspaceId  String             @map("workspace_id")
+  mediaAssetId String             @map("media_asset_id")
+  platform     String             @map("platform")
+  aspectRatio  String             @map("aspect_ratio")
+  width        Int                @map("width")
+  height       Int                @map("height")
+  status       MediaVariantStatus @default(PENDING) @map("status")
+  createdAt    DateTime           @default(now()) @map("created_at")
+
+  workspace    Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  mediaAsset   MediaAsset         @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, mediaAssetId])
+  @@map("media_variants")
+}
+
+model UsageLog {
+  id               String    @id @default(cuid()) @map("id")
+  workspaceId      String    @map("workspace_id")
+  userId           String?   @map("user_id")
+  actionType       String    @map("action_type")
+  model            String?   @map("model")
+  tokensIn         Int       @default(0) @map("tokens_in")
+  tokensOut        Int       @default(0) @map("tokens_out")
+  thoughtTokens    Int       @default(0) @map("thought_tokens")
+  groundingQueries Int       @default(0) @map("grounding_queries")
+  durationMs       Int       @default(0) @map("duration_ms")
+  estimatedCost    Float     @default(0) @map("estimated_cost")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  workspace        Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user             User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, userId, createdAt])
+  @@map("usage_logs")
+}
+
+model ChatSession {
+  id                  String        @id @default(cuid()) @map("id")
+  workspaceId         String        @map("workspace_id")
+  voiceProfileId      String?       @map("voice_profile_id")
+  title               String        @map("title")
+  rollingSummary      String?       @map("rolling_summary")
+  activeModel         String        @default("gemini-4-hydrogen") @map("active_model")
+  activeThinkingLevel String        @default("LOW") @map("active_thinking_level")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  workspace           Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  messages            ChatMessage[]
+
+  @@index([workspaceId, updatedAt])
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id               String      @id @default(cuid()) @map("id")
+  sessionId        String      @map("session_id")
+  workspaceId      String      @map("workspace_id")
+  role             String      @map("role")
+  content          String      @map("content")
+  model            String?     @map("model")
+  thinkingLevel    String?     @map("thinking_level")
+  thoughtStepsJson Json?       @map("thought_steps_json")
+  durationMs       Int?        @map("duration_ms")
+  tokensIn         Int         @default(0) @map("tokens_in")
+  tokensOut        Int         @default(0) @map("tokens_out")
+  thoughtTokens    Int         @default(0) @map("thought_tokens")
+  costUsd          Float       @default(0) @map("cost_usd")
+  stopped          Boolean     @default(false) @map("stopped")
+  createdAt        DateTime    @default(now()) @map("created_at")
+
+  session          ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, sessionId, createdAt])
+  @@map("chat_messages")
+}
+
+

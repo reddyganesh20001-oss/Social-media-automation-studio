@@ -1,0 +1,45 @@
+{
+  "name": "social-content-engine",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sh -c 'exec ./node_modules/.bin/next dev -H 0.0.0.0 -p ${PORT:-3000}' _",
+    "build": "next build && cp -r .next/static .next/standalone/.next/static && (test -d public && cp -r public .next/standalone/public || true)",
+    "start": "HOSTNAME=0.0.0.0 PORT=${PORT:-3000} node .next/standalone/server.js",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "prisma generate",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@prisma/adapter-pg": "^6.19.0",
+    "@prisma/client": "^6.19.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^17.4.2",
+    "lucide-react": "^1.24.0",
+    "next": "^16.5.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.13.0",
+    "postcss": "^8.5.34",
+    "prisma": "^6.19.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5",
+    "vitest": "^3.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "esbuild": "^0.28.1",
+    "tsx": "^4.23.0",
+    "typescript": "~5.8.2"
+  }
+}

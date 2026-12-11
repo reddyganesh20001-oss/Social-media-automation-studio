@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review &amp; Publish Queue — Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'studio-cobalt': '#2E409A',
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F2EB',
+        'on-success-container': '#13472F',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'light-primary': '#2E409A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DEE2FF',
+        'light-on-primary-container': '#122066',
+        'light-secondary': '#52525B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E2DD',
+        'light-on-secondary-container': '#27272A',
+        'light-background': '#F4F2ED',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#ECE9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2ED',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DCD9D2',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#DFDDD6',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'dark-primary': '#6384FF',
+        'dark-on-primary': '#081240',
+        'dark-primary-container': '#3B5BDB',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A1A1AA',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#E4E4E7',
+        'dark-background': '#121214',
+        'dark-on-background': '#F4F2ED',
+        'dark-surface': '#18181B',
+        'dark-surface-dim': '#121214',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#0E0E10',
+        'dark-surface-container-low': '#1E1E22',
+        'dark-surface-container': '#242429',
+        'dark-surface-container-high': '#2C2C32',
+        'dark-surface-container-highest': '#36363D',
+        'dark-on-surface': '#F4F2ED',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#82828E',
+        'dark-outline-variant': '#62626E',
+        'dark-inverse-surface': '#FAF9F6',
+        'dark-inverse-on-surface': '#18181B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Lato:wght@400;700&amp;family=STIX+Two+Text:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar Rail (256px) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="#" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface px-gutter-xs whitespace-nowrap">
+          <span data-design-text-token="headline-md">Editorial Studio</span>
+        </a>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">Solo Studio</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">3-Platform Studio</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Review Queue</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Connections</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span data-design-text-token="label-lg">Service Overview</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Generous Empty Clearance at Bottom -->
+      <div class="h-16" aria-hidden="true"></div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="h-16 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <h1 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Review &amp; Publish Queue</h1>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span data-design-text-token="label-lg">Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Canvas -->
+      <main class="flex-1 bg-light-surface dark:bg-dark-surface px-gutter-xl py-gutter-xl">
+        <div class="max-w-5xl flex flex-col gap-gutter-lg">
+          <!-- 1px-Underlined Status Filter Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Queue status filters" class="flex items-center gap-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <button role="tab" aria-selected="true" tabindex="0" class="pb-gutter-sm border-b-2 border-light-primary dark:border-dark-primary flex items-baseline gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">All</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Draft</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">In Review</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Approved</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Scheduled</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent flex items-baseline gap-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Published</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+            </button>
+          </div>
+
+          <!-- Queue List: Single-elevation rows separated by 1px hairlines -->
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <!-- Row 1: LinkedIn Draft ("In Review") -->
+            <article class="py-gutter-xl flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-baseline gap-gutter-md">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">LinkedIn</span>
+                  <span class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">In Review</span>
+                </div>
+                <time class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">2026-12-06 · 09:30 PST</time>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-md">
+                We deleted three onboarding screens last quarter and watched activation jump 31%. Most founders treat setup wizards as insurance. In practice, every extra field taxes intent before the product proves its value.
+              </p>
+
+              <!-- Subtle Inline Reviewer Comment -->
+              <div class="border-l-2 border-light-outline-variant dark:border-dark-outline-variant pl-gutter-md py-gutter-xs">
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Elena Vance:</span> Tighten the third slide headline to lead with the 420-ticket drop—ready once confirmed.
+                </p>
+              </div>
+
+              <!-- Expanded Collapsible Horizontal Strip: 7 Mini 4:5 PDF Carousel Slides -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <button id="carousel-toggle" type="button" aria-expanded="true" aria-controls="carousel-strip" class="inline-flex items-center gap-gutter-xs self-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  <span data-design-text-token="label-md">7-slide PDF carousel (4:5)</span>
+                </button>
+
+                <div id="carousel-strip" class="grid grid-cols-7 gap-gutter-sm">
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">01</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">31% Lift Without Modals</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">02</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Where Setup Intent Drops</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">03</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">420 Fewer Tickets/Mo</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">04</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Default Role Permissions</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">05</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Inline Workspace Config</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">06</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Week-4 Retention Flat</span>
+                  </div>
+                  <div class="aspect-[4/5] rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm flex flex-col justify-between">
+                    <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">07</span>
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Checklist for Founders</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 1 Actions -->
+              <footer class="flex items-center justify-end gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                  <span data-design-text-token="label-md">Return to Draft</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                  <span data-design-text-token="label-md">Mark Manually Published</span>
+                </button>
+
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change hover:opacity-90">
+                  <span data-design-text-token="label-md">Approve &amp; Schedule</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Row 2: X Post ("Approved") -->
+            <article class="py-gutter-xl flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-baseline gap-gutter-md">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">X</span>
+                  <span class="font-label text-label-md text-success" data-design-text-token="label-md">Approved</span>
+                </div>
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">248 / 280 chars</span>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-md">
+                We deleted 3 onboarding modals and watched activation jump 31%. Defaulting team permissions to standard member also cut 420 support tickets/month. Remove friction before value.
+              </p>
+
+              <footer class="flex items-center justify-end pt-gutter-xs">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                  <span data-design-text-token="label-md">Schedule</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Row 3: Threads Post ("Scheduled") -->
+            <article class="py-gutter-xl flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-baseline gap-gutter-md">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Threads</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Scheduled</span>
+                </div>
+                <time class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">2026-12-07 · 08:15 PST</time>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-md">
+                Every extra setup field taxes user intent before your product proves its worth. Move configuration inside the first live project instead of gating entry.
+              </p>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+
+    const carouselToggle = document.getElementById('carousel-toggle');
+    const carouselStrip = document.getElementById('carousel-strip');
+    if (carouselToggle && carouselStrip) {
+      carouselToggle.addEventListener('click', () => {
+        const expanded = carouselToggle.getAttribute('aria-expanded') === 'true';
+        carouselToggle.setAttribute('aria-expanded', String(!expanded));
+        carouselStrip.classList.toggle('hidden', expanded);
+      });
+    }
+  </script>
+
+
+</body></html>

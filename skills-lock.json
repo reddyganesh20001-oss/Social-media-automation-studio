@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "skills": {
+    "LinkedIn Automation": {
+      "source": "claude-office-skills/skills",
+      "sourceType": "github",
+      "skillPath": "linkedin-automation/SKILL.md",
+      "computedHash": "b70976d824d3b70a6bc52772d8c6f3368dfbc32f9024ac7d503598b4c0786d50"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": "781bd6d3f9b19f8c9af6b53d8d0e4876d0183841b565db34ca7092ffa412d111"
+    },
+    "linkedin-ghostwriting": {
+      "source": "samber/cc-skills",
+      "sourceType": "github",
+      "skillPath": "skills/linkedin-ghostwriting/SKILL.md",
+      "computedHash": "652148c601ebe186fe655234794eb24f3319e3bf4d55dd37e8963dca17a1bb6e"
+    },
+    "linkedin-posts": {
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github",
+      "skillPath": "skills/platforms/linkedin/SKILL.md",
+      "computedHash": "d487f95483268a7571e4a1a3be63a888388277863ad95def651ed33ee53b2dbd"
+    },
+    "social": {
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github",
+      "skillPath": "skills/social/SKILL.md",
+      "computedHash": "906a0529e4ee506c3e2ae81d6dab72d98d2933ec3dac0f332d6b8a2e67acf6a0"
+    },
+    "threads-carousel": {
+      "source": "itchernetski/threads-carousel-claude-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "338cc1234bc1212063b88bbaaa65da2af81799088f85bb2dfffade58eb32d726"
+    },
+    "threads-growth-skill": {
+      "source": "aradotso/marketing-skills",
+      "sourceType": "github",
+      "skillPath": "skills/threads-growth-skill/SKILL.md",
+      "computedHash": "dfa5c71537d25b5fcaed8c06bce258c4abe1f59ea0adc37c9be7918a817dcbda"
+    },
+    "twitter": {
+      "source": "starchild-ai-agent/official-skills",
+      "sourceType": "github",
+      "skillPath": "twitter/SKILL.md",
+      "computedHash": "602e37771b1c5b10a889c8b9b4b0169277fd78d3db559e99d6f5a0b00b4dff24"
+    },
+    "twitter-algorithm-optimizer": {
+      "source": "composiohq/awesome-claude-skills",
+      "sourceType": "github",
+      "skillPath": "twitter-algorithm-optimizer/SKILL.md",
+      "computedHash": "4dacb151d9267f390a2a1aa5ff06ea984c2270f6a188315dcb8a65cd0d4bcf34"
+    },
+    "twitter-x-posts": {
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github",
+      "skillPath": "skills/platforms/x/SKILL.md",
+      "computedHash": "5f6d086cc0592838a59aad606d73cdbb6c27f1f23129a5701f5fb000983d1768"
+    }
+  }
+}

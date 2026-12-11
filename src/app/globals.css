@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  /* Warm Stone Editorial (Light Default) */
+  --bg-canvas: #F4F2ED;
+  --bg-sidebar: #ECEAE3;
+  --bg-surface: #FAF9F6;
+  --bg-container: #EFEDE7;
+  --bg-container-low: #EFEDE7;
+  --bg-inset: #EFEDE7;
+  --bg-container-high: #E5E2DA;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #18181B;
+  --ink-secondary: #4A4A52;
+  --ink-muted: #62626B;
+  --accent-primary: #2E409A;
+  --accent-button: #2E409A;
+  --accent-button-hover: #24337E;
+  --accent-tint: #E2E7FB;
+  --accent-tint-ink: #1A286E;
+  --accent-cobalt-highlight: #2E409A;
+  --border-hairline: #D6D3CB;
+  --border-hairline-strong: #C4C0B6;
+  --border-control: #8D8A82;
+  --status-success: #1F6E4A;
+  --status-warning: #9A5B13;
+  --status-error: #BA1A1A;
+
+  /* Compatibility aliases */
+  --studio-canvas: var(--bg-canvas);
+  --studio-rail: var(--bg-sidebar);
+  --studio-surface: var(--bg-surface);
+  --studio-well: var(--bg-inset);
+  --studio-ink: var(--ink-primary);
+  --studio-muted: var(--ink-muted);
+  --studio-accent: var(--accent-primary);
+  --studio-accent-hover: var(--accent-button-hover);
+  --studio-border: var(--border-hairline);
+  --studio-divider: var(--border-hairline);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Obsidian Drafting Room */
+  --bg-canvas: #0D0F13;
+  --bg-sidebar: #11141A;
+  --bg-surface: #161A22;
+  --bg-container: #1A1F29;
+  --bg-container-low: #101319;
+  --bg-inset: #101319;
+  --bg-container-high: #242A37;
+  --bg-elevated: #1D222D;
+  --bg-preview-elevated: #1D222D;
+  --ink-primary: #F2F4F8;
+  --ink-secondary: #A1A9B8;
+  --ink-muted: #939CAD;
+  --accent-primary: #6384FF;
+  --accent-button: #3B5BDB;
+  --accent-button-hover: #4C6EF5;
+  --accent-tint: #1B274C;
+  --accent-tint-ink: #E2E8FF;
+  --accent-cobalt-highlight: #6384FF;
+  /* WCAG >= 3.0:1 contrast against #161A22 / #1D222D */
+  --border-hairline: #343C4E;
+  --border-hairline-strong: #465066;
+  --border-control: #5C6780;
+  --status-success: #4ADE80;
+  --status-warning: #FBBF24;
+  --status-error: #F87171;
+
+  /* Compatibility aliases */
+  --studio-canvas: var(--bg-canvas);
+  --studio-rail: var(--bg-sidebar);
+  --studio-surface: var(--bg-surface);
+  --studio-well: var(--bg-inset);
+  --studio-ink: var(--ink-primary);
+  --studio-muted: var(--ink-muted);
+  --studio-accent: var(--accent-primary);
+  --studio-accent-hover: var(--accent-button-hover);
+  --studio-border: var(--border-hairline);
+  --studio-divider: var(--border-hairline);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-body {
+  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single-elevation surface system (1px hairline borders, zero nested shadow cards) */
+.studio-workbench {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.studio-rail {
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-hairline);
+}
+
+.studio-well {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+}
+
+.studio-control {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-control);
+  color: var(--ink-primary);
+}
+
+.studio-control:focus-visible,
+.studio-well:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+/* Reserved soft ambient elevation strictly for centered modal and feed preview card */
+.studio-modal-shadow {
+  box-shadow: 0 20px 50px -12px rgba(24, 24, 27, 0.18), 0 4px 16px -4px rgba(24, 24, 27, 0.08);
+}
+
+.dark .studio-modal-shadow {
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+}
+
+.studio-preview-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px 0 rgba(24, 24, 27, 0.05);
+}
+
+.dark .studio-preview-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Restrained architectural motion: 150ms-220ms compositor-only transitions */
+.studio-transition {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.studio-fade-180 {
+  animation: studio-fade-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  transition-property: opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes studio-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-settle-200 {
+  animation: studio-settle-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.studio-drawer-enter {
+  animation: studio-drawer-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes studio-settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes studio-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes studio-dot-pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.studio-thinking-dot {
+  animation: studio-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.studio-thinking-dot-1 {
+  animation-delay: 0ms;
+}
+
+.studio-thinking-dot-2 {
+  animation-delay: 180ms;
+}
+
+.studio-thinking-dot-3 {
+  animation-delay: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Editorial Studio",
+  "description": "A creator-focused AI drafting, multi-platform adaptation, and human-in-the-loop review workspace across X, Threads, and LinkedIn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
